@@ -1,0 +1,1 @@
+/* hai đứa viết code JavaScript ở đây nha. */
