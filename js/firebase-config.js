@@ -1,1 +1,1 @@
-/* file này của chị. */
+/* Khởi tạo và cấu hình Firebase. */
