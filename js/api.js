@@ -88,7 +88,7 @@ function displayBooks(books) {
     cardBody.appendChild(year);
     cardBody.appendChild(pages);
 
-    // Tạo nút xem chi tiết
+    // Tạo nút xem chi tiết 
     const detailButton = document.createElement("a");
 
     detailButton.className = "btn btn-outline-success";
