@@ -125,6 +125,42 @@
         document.getElementById("book-title").textContent =
           "Bạn chưa chọn cuốn sách nào.";
       }
+
+      // Lấy nút Thêm vào tủ sách
+      const addButton = document.getElementById("add-to-bookshelf");
+
+      // Khi người dùng nhấn nút
+      addButton.addEventListener("click", function () {
+        // Lấy thông tin sách
+        const bookData = sessionStorage.getItem("selectedBook");
+
+        if (bookData) {
+          const book = JSON.parse(bookData);
+
+          // Lấy danh sách sách đã lưu
+          let bookshelf = JSON.parse(localStorage.getItem("bookshelf")) || [];
+
+          // Kiểm tra sách đã có trong tủ chưa
+          const existed = bookshelf.some(function (item) {
+            return item.key === book.key;
+          });
+
+          if (existed) {
+            alert("Sách này đã có trong tủ sách!");
+            return;
+          }
+
+          // Thêm sách vào tủ
+          bookshelf.push(book);
+
+          // Lưu danh sách vào localStorage
+          localStorage.setItem("bookshelf", JSON.stringify(bookshelf));
+
+          alert("Đã thêm sách vào tủ sách thành công!");
+        } else {
+          alert("Không tìm thấy thông tin sách!");
+        }
+      });
     </script>
   </body>
 </html>
