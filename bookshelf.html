@@ -61,6 +61,37 @@
 
       <p class="text-muted">Những cuốn sách bạn đã thêm vào tủ sách cá nhân.</p>
 
+      <!-- Thống kê số lượng sách -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <h6>Tổng số sách</h6>
+            <h3 id="total-books">0</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <h6>Chưa đọc</h6>
+            <h3 id="unread-books">0</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <h6>Đang đọc</h6>
+            <h3 id="reading-books">0</h3>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <h6>Đã đọc</h6>
+            <h3 id="finished-books">0</h3>
+          </div>
+        </div>
+      </div>
+
       <!-- Bộ lọc trạng thái sách -->
       <div class="mb-4">
         <label for="status-filter" class="form-label">
@@ -107,6 +138,9 @@
           const col = document.createElement("div");
           col.className = "col-md-4 col-lg-3";
 
+          // Lưu trạng thái sách vào thuộc tính của thẻ
+          col.dataset.status = book.status;
+
           // Tạo thẻ sách
           const card = document.createElement("div");
           card.className = "card h-100 shadow-sm";
@@ -145,6 +179,52 @@
           cardBody.appendChild(title);
           cardBody.appendChild(author);
           cardBody.appendChild(year);
+
+          // Tạo danh sách chọn trạng thái đọc
+          const statusSelect = document.createElement("select");
+
+          statusSelect.className = "form-select mt-3";
+
+          // Tạo các lựa chọn trạng thái
+          statusSelect.innerHTML = `
+    <option value="want-to-read">Chưa đọc</option>
+    <option value="reading">Đang đọc</option>
+    <option value="finished">Đã đọc</option>
+`;
+
+          // Hiển thị trạng thái hiện tại của sách
+          statusSelect.value = book.status;
+
+          // Xử lý khi người dùng thay đổi trạng thái
+          statusSelect.addEventListener("change", function () {
+            // Lấy danh sách sách mới nhất
+            const currentBookshelf =
+              JSON.parse(localStorage.getItem("bookshelf")) || [];
+
+            // Tìm cuốn sách cần cập nhật
+            const selectedBook = currentBookshelf.find(function (item) {
+              return item.key === book.key;
+            });
+
+            // Cập nhật trạng thái
+            if (selectedBook) {
+              selectedBook.status = statusSelect.value;
+
+              // Cập nhật trạng thái trên giao diện
+              col.dataset.status = statusSelect.value;
+
+              // Lưu danh sách mới
+              localStorage.setItem(
+                "bookshelf",
+                JSON.stringify(currentBookshelf),
+              );
+
+              alert("Đã cập nhật trạng thái đọc!");
+            }
+          });
+
+          // Đưa danh sách trạng thái vào thẻ sách
+          cardBody.appendChild(statusSelect);
 
           // Tạo nút xóa sách
           const removeButton = document.createElement("button");
@@ -186,6 +266,28 @@
 
           // Đưa thẻ sách vào khu vực tủ sách
           bookshelfList.appendChild(col);
+        });
+        // Lấy bộ lọc trạng thái
+        const statusFilter = document.getElementById("status-filter");
+
+        // Xử lý khi người dùng chọn trạng thái
+        statusFilter.addEventListener("change", function () {
+          const selectedStatus = statusFilter.value;
+
+          // Lấy tất cả thẻ sách
+          const bookCards = bookshelfList.querySelectorAll(".col-md-4");
+
+          // Duyệt qua từng thẻ sách
+          bookCards.forEach(function (card) {
+            if (
+              selectedStatus === "all" ||
+              card.dataset.status === selectedStatus
+            ) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
         });
       }
     </script>
