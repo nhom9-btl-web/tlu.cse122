@@ -173,6 +173,7 @@ Khi trạng thái chuyển sang `finished`, trang hiện tại được cập nh
 
 Đề tài thống nhất lưu dữ liệu theo tài khoản người dùng:
 
+
 ```text
 users/{uid}/books/{bookId}
 ```
@@ -193,3 +194,4 @@ Không đưa Firebase secret hoặc API key nhạy cảm lên GitHub công khai.
 - Font chữ: Be Vietnam Pro hoặc Inter.
 - Navbar dùng chung cho toàn bộ 9 trang.
 - Tương thích desktop và mobile.
+
