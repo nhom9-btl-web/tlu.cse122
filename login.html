@@ -32,6 +32,61 @@
       </div>
     </nav>
 
+    <main class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-5 col-lg-4">
+            <div class="card p-4 rounded-4 shadow-sm border-light-subtle bg-white">
+              <h2 class="h4 text-center fw-bold mb-1">Đăng nhập</h2>
+              <p class="text-center text-secondary small mb-4">Chào mừng bạn quay lại với ReadTrack</p>
+
+              <div id="error-box" class="alert alert-danger py-2 small d-none"></div>
+
+              <form id="login-form">
+                <div class="mb-3">
+                  <label for="email" class="form-label fw-medium">Email</label>
+                  <input type="email" id="email" class="form-control" placeholder="nhapemail@gmail.com" required />
+                </div>
+
+                <div class="mb-4">
+                  <label for="password" class="form-label fw-medium">Mật khẩu</label>
+                  <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                  Đăng nhập
+                </button>
+              </form>
+
+              <p class="text-center small mt-4 mb-0">
+                Chưa có tài khoản?
+                <a href="register.html" class="text-success fw-semibold text-decoration-none">Đăng ký ngay</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById("login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const errorBox = document.getElementById("error-box");
+
+        if (password.length < 6) {
+          errorBox.textContent = "Mật khẩu phải có ít nhất 6 ký tự!";
+          errorBox.classList.remove("d-none");
+          return;
+        }
+
+        localStorage.setItem("readtrack_user", email);
+        alert("Đăng nhập thành công!");
+        window.location.href = "index.html";
+      });
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
