@@ -3,163 +3,227 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Tìm kiếm sách - ReadTrack</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <title>Chi tiết sách - ReadTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
-
   <body>
-    <!-- Thanh điều hướng -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div class="container">
-        <!-- Logo -->
-        <a class="navbar-brand fw-bold" href="index.html"> ReadTrack </a>
-
-        <!-- Nút menu trên điện thoại -->
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarMenu"
-        >
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="ReadTrack - Trang chủ">
+          <img src="assets/readtrack-icon.png" alt="" />
+          <span>ReadTrack</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Mở menu">
           <span class="navbar-toggler-icon"></span>
         </button>
-
-        <!-- Các mục điều hướng -->
         <div class="collapse navbar-collapse" id="navbarMenu">
           <ul class="navbar-nav ms-auto align-items-lg-center">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html"> Trang chủ </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link active" href="search-books.html"> Tìm sách </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="bookshelf.html"> Tủ sách </a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="profile.html"> Thống kê </a>
-            </li>
-
-            <li class="nav-item ms-lg-3">
-              <a class="btn btn-success" href="login.html"> Đăng nhập </a>
-            </li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link active" href="search-books.html">Tìm sách</a></li>
+            <li class="nav-item"><a class="nav-link" href="bookshelf.html">Tủ sách</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Thống kê</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn btn-success" href="login.html">Đăng nhập</a></li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <!-- Nội dung chi tiết sách -->
     <main class="container py-5">
-      <h2 class="mb-4">Chi tiết sách</h2>
+      <div class="detail-card">
+        <div class="row g-4">
+          <div class="col-md-4 text-center">
+            <img id="book-cover" class="detail-cover" alt="Ảnh bìa sách" />
+          </div>
+          <div class="col-md-8">
+            <span id="book-status-badge" class="status-badge d-none mb-3">Chưa có trong tủ</span>
+            <h1 id="book-title" class="h2 mb-3">Đang tải thông tin sách...</h1>
+            <p id="book-author" class="detail-meta mb-2"></p>
+            <p id="book-year" class="detail-meta mb-2"></p>
+            <p id="book-pages" class="detail-meta mb-4"></p>
 
-      <div class="row">
-        <!-- Ảnh bìa -->
-        <div class="col-md-4 text-center mb-4">
-          <img
-            id="book-cover"
-            src=""
-            alt="Ảnh bìa sách"
-            class="img-fluid rounded shadow"
-          />
-        </div>
+            <div id="management-panel" class="border-top pt-4 d-none">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="reading-status" class="form-label fw-semibold">Trạng thái đọc</label>
+                  <select id="reading-status" class="form-select">
+                    <option value="wantToRead">Muốn đọc</option>
+                    <option value="reading">Đang đọc</option>
+                    <option value="finished">Đã đọc</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="current-page" class="form-label fw-semibold">Trang hiện tại</label>
+                  <input id="current-page" type="number" min="0" class="form-control" value="0" />
+                </div>
+              </div>
 
-        <!-- Thông tin sách -->
-        <div class="col-md-8">
-          <h3 id="book-title">Tên sách</h3>
+              <div class="mt-3">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="fw-semibold">Tiến độ đọc</span>
+                  <span id="progress-label">0%</span>
+                </div>
+                <div class="progress"><div id="progress-bar" class="progress-bar" style="width: 0%"></div></div>
+              </div>
 
-          <p id="book-author"></p>
+              <div class="mt-4">
+                <label for="book-rating" class="form-label fw-semibold">Đánh giá</label>
+                <select id="book-rating" class="form-select">
+                  <option value="0">Chưa đánh giá</option>
+                  <option value="1">1 sao</option>
+                  <option value="2">2 sao</option>
+                  <option value="3">3 sao</option>
+                  <option value="4">4 sao</option>
+                  <option value="5">5 sao</option>
+                </select>
+              </div>
 
-          <p id="book-year"></p>
+              <div class="mt-3">
+                <label for="book-review" class="form-label fw-semibold">Cảm nhận</label>
+                <textarea id="book-review" class="form-control" rows="4" placeholder="Viết vài dòng về cuốn sách..."></textarea>
+              </div>
 
-          <p id="book-pages"></p>
+              <button id="save-book" type="button" class="btn btn-success mt-4">Lưu thay đổi</button>
+            </div>
 
-          <a href="search-books.html" class="btn btn-outline-success">
-            Quay lại tìm kiếm
-          </a>
-
-          <button id="add-to-bookshelf" class="btn btn-success mt-3">
-            Thêm vào tủ sách
-          </button>
+            <button id="add-to-bookshelf" type="button" class="btn btn-success mt-2">Thêm vào tủ sách</button>
+            <a href="search-books.html" class="btn btn-outline-success mt-2 ms-md-2">Quay lại tìm kiếm</a>
+          </div>
         </div>
       </div>
     </main>
+
+    <script src="js/books.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      // Lấy thông tin sách đã lưu
-      const bookData = sessionStorage.getItem("selectedBook");
+      const data = sessionStorage.getItem("selectedBook");
+      const book = data ? JSON.parse(data) : null;
 
-      // Kiểm tra có dữ liệu sách không
-      if (bookData) {
-        // Chuyển chuỗi JSON thành đối tượng
-        const book = JSON.parse(bookData);
+      const cover = document.getElementById("book-cover");
+      const title = document.getElementById("book-title");
+      const author = document.getElementById("book-author");
+      const year = document.getElementById("book-year");
+      const pages = document.getElementById("book-pages");
+      const addButton = document.getElementById("add-to-bookshelf");
+      const managementPanel = document.getElementById("management-panel");
+      const statusSelect = document.getElementById("reading-status");
+      const currentPage = document.getElementById("current-page");
+      const progressBar = document.getElementById("progress-bar");
+      const progressLabel = document.getElementById("progress-label");
+      const ratingSelect = document.getElementById("book-rating");
+      const reviewInput = document.getElementById("book-review");
+      const saveButton = document.getElementById("save-book");
+      const statusBadge = document.getElementById("book-status-badge");
 
-        // Hiển thị tên sách
-        document.getElementById("book-title").textContent = book.title;
-
-        // Hiển thị tác giả
-        document.getElementById("book-author").textContent =
-          "Tác giả: " + book.author;
-
-        // Hiển thị năm xuất bản
-        document.getElementById("book-year").textContent =
-          "Năm xuất bản: " + book.year;
-
-        // Hiển thị số trang
-        document.getElementById("book-pages").textContent =
-          "Số trang: " + (book.pages || "Chưa rõ");
-
-        // Hiển thị ảnh bìa
-        if (book.cover) {
-          document.getElementById("book-cover").src =
-            "https://covers.openlibrary.org/b/id/" + book.cover + "-M.jpg";
-        }
-      } else {
-        // Nếu chưa chọn sách
-        document.getElementById("book-title").textContent =
-          "Bạn chưa chọn cuốn sách nào.";
+      function showToast(message) {
+        const toast = document.createElement("div");
+        toast.className = "toast-message";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2600);
       }
 
-      // Lấy nút Thêm vào tủ sách
-      const addButton = document.getElementById("add-to-bookshelf");
+      function statusText(status) {
+        return status === "reading" ? "Đang đọc" : status === "finished" ? "Đã đọc" : "Muốn đọc";
+      }
 
-      // Khi người dùng nhấn nút
-      addButton.addEventListener("click", function () {
-        // Lấy thông tin sách
-        const bookData = sessionStorage.getItem("selectedBook");
+      function updateProgress() {
+        const total = Number(book.totalPages || book.pages || 0);
+        const current = Number(currentPage.value || 0);
+        const percent = total ? Math.min(100, Math.round((current / total) * 100)) : 0;
+        progressBar.style.width = percent + "%";
+        progressLabel.textContent = percent + "%";
+      }
 
-        if (bookData) {
-          const book = JSON.parse(bookData);
+      function openManagement(saved) {
+        managementPanel.classList.remove("d-none");
+        addButton.classList.add("d-none");
+        statusBadge.classList.remove("d-none");
+        statusBadge.textContent = statusText(saved.status);
+        statusSelect.value = saved.status;
+        currentPage.value = saved.currentPage || 0;
+        ratingSelect.value = saved.rating || 0;
+        reviewInput.value = saved.review || "";
+        updateProgress();
+      }
 
-          // Lấy danh sách sách đã lưu
-          let bookshelf = JSON.parse(localStorage.getItem("bookshelf")) || [];
+      if (!book) {
+        title.textContent = "Bạn chưa chọn cuốn sách nào";
+        author.textContent = "Hãy quay lại trang tìm kiếm để chọn sách.";
+        cover.style.display = "none";
+        addButton.classList.add("d-none");
+      } else {
+        book.bookId = book.bookId || book.key || `${book.title}-${book.author}`;
+        book.totalPages = Number(book.totalPages || book.pages || 0);
+        title.textContent = book.title;
+        author.textContent = "Tác giả: " + book.author;
+        year.textContent = "Năm xuất bản: " + book.year;
+        pages.textContent = "Số trang: " + (book.totalPages || "Chưa rõ");
 
-          // Kiểm tra sách đã có trong tủ chưa
-          const existed = bookshelf.some(function (item) {
-            return item.key === book.key;
-          });
-
-          if (existed) {
-            alert("Sách này đã có trong tủ sách!");
-            return;
-          }
-
-          // Thêm sách vào tủ
-          bookshelf.push(book);
-
-          // Lưu danh sách vào localStorage
-          localStorage.setItem("bookshelf", JSON.stringify(bookshelf));
-
-          alert("Đã thêm sách vào tủ sách thành công!");
+        if (book.coverUrl) {
+          cover.src = book.coverUrl;
+        } else if (book.cover) {
+          cover.src = "https://covers.openlibrary.org/b/id/" + book.cover + "-L.jpg";
         } else {
-          alert("Không tìm thấy thông tin sách!");
+          cover.style.display = "none";
         }
+
+        const existing = ReadTrackBooks.find(book.bookId);
+        if (existing) openManagement(existing);
+      }
+
+      addButton.addEventListener("click", () => {
+        if (!book) return;
+        const saved = ReadTrackBooks.upsert({
+          ...book,
+          status: "wantToRead",
+          currentPage: 0,
+          rating: 0,
+          review: "",
+        });
+        openManagement(saved);
+        showToast("Đã thêm sách vào tủ");
+      });
+
+      statusSelect.addEventListener("change", () => {
+        if (statusSelect.value === "finished") {
+          currentPage.value = book.totalPages || 0;
+        }
+        updateProgress();
+      });
+
+      currentPage.addEventListener("input", () => {
+        const total = Number(book.totalPages || 0);
+        if (total && Number(currentPage.value) > total) {
+          currentPage.value = total;
+        }
+        if (total && Number(currentPage.value) === total) {
+          statusSelect.value = "finished";
+        }
+        updateProgress();
+      });
+
+      saveButton.addEventListener("click", () => {
+        const status = statusSelect.value;
+        let page = Math.max(0, Number(currentPage.value || 0));
+        const total = Number(book.totalPages || 0);
+        if (total) page = Math.min(page, total);
+        if (status === "finished" && total) page = total;
+
+        ReadTrackBooks.upsert({
+          ...book,
+          status,
+          currentPage: page,
+          rating: Number(ratingSelect.value),
+          review: reviewInput.value.trim(),
+        });
+        currentPage.value = page;
+        statusBadge.textContent = statusText(status);
+        updateProgress();
+        showToast("Đã lưu tiến độ và cảm nhận");
       });
     </script>
   </body>
