@@ -173,6 +173,7 @@ Khi trạng thái chuyển sang `finished`, trang hiện tại được cập nh
 
 Đề tài thống nhất lưu dữ liệu theo tài khoản người dùng:
 
+
 ```text
 users/{uid}/books/{bookId}
 ```
