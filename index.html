@@ -4,25 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nhật ký đọc sách & Theo dõi tiến độ</title>
+    <link rel="stylesheet" href="./css/reset.css"/>
     <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="./css/reset.css"/>
 </head>
 <body>
-
     <header class="header"> 
         <div class="menu">
             <a href="index.html">
                 <img src="assets/logo1.png" alt="Logo" class="logo">
             </a>
-            <nav class="navbar navbar-light bg-light">
-                <div class="container-fluid">
-                    <form class="d-flex search-form">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                    <button class="btn btn-outline-success" type="submit">Tìm kiếm</button>
-                    </form>
-                </div>
-            </nav>
+            <form class="d-flex search-form" action="search-books.html" method="GET">
+                <input class="form-control me-2" type="search" name="q" placeholder="Tìm tên sách, tác giả..." aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Tìm kiếm</button>
+            </form>
             <nav class="nav-list">
                 <a href="index.html" class="nav-item active">Trang chủ</a>
                 <a href="search-books.html" class="nav-item">Tìm sách</a>
@@ -33,7 +28,7 @@
         </div>
     </header>
     <section class="hero-banner">
-        <div class="container">
+        <div class="main-container">
             <div class="hero-box" style="background-image: url('assets/banner.jpg');">
                 <div class="hero-overlay">
                     <span class="hero-badge">NHẬT KÝ ĐỌC SÁCH & THEO DÕI TIẾN ĐỘ</span>
@@ -46,51 +41,45 @@
             </div>
         </div>
     </section>
-            <section class="featured-books">
-    <div class="container">
-        <h2 class="section-title">Sách nổi bật</h2>
-
-        <div class="book-list">
-            <!-- Sách 1 -->
-            <div class="book-col">
-                <div class="book-item">
-                    <div class="book-img-box">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS162heOCBplTY-WjKU7Bcct9aDt03hewcM1Lgu7imBeg&s" alt="Đắc Nhân Tâm">
-                    </div>
-                    <h5 class="book-title">Đắc Nhân Tâm</h5>
-                    <p class="book-author">Dale Carnegie</p>
-                    <a href="book-detail.html" class="btn-detail">Xem chi tiết</a>
-                </div>
+    <section id="catalog" class="featured-books">
+        <div class="main-container">
+            <!-- Tiêu đề căn giữa -->
+            <div class="section-header">
+                <h2 class="section-title">Sách nổi bật</h2>
+                <div class="title-underline"></div>
             </div>
 
-            <!-- Sách 2 -->
-            <div class="book-col">
-                <div class="book-item">
-                    <div class="book-img-box">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOZ9JiZKHOzxIJZWrFTAxijCe0dwhLjoWG9TZcZ27CSw&s" alt="Nhà Giả Kim">
-                    </div>
-                    <h5 class="book-title">Nhà Giả Kim</h5>
-                    <p class="book-author">Paulo Coelho</p>
-                    <a href="book-detail.html" class="btn-detail">Xem chi tiết</a>
+            <div class="book-row">
+                <div class="book-col">
+                    <article class="book-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS162heOCBplTY-WjKU7Bcct9aDt03hewcM1Lgu7imBeg&s" class="book-img" alt="Đắc Nhân Tâm">
+                        <h3 class="book-title">Đắc Nhân Tâm</h3>
+                        <p class="book-desc">Dale Carnegie — Nghệ thuật thu phục lòng người.</p>
+                        <a href="book-detail.html" class="btn-custom">Xem chi tiết</a>
+                    </article>
                 </div>
-            </div>
 
-            <!-- Sách 3 -->
-            <div class="book-col">
-                <div class="book-item">
-                    <div class="book-img-box">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUHKeWnaW8PEIw2aW13Z9YZ6e8sODMsraQZW0gkxnuRw&s" alt="Hoàng Tử Bé">
-                    </div>
-                    <h5 class="book-title">Hoàng Tử Bé</h5>
-                    <p class="book-author">Antoine de Saint-Exupéry</p>
-                    <a href="book-detail.html" class="btn-detail">Xem chi tiết</a>
+                <div class="book-col">
+                    <article class="book-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOZ9JiZKHOzxIJZWrFTAxijCe0dwhLjoWG9TZcZ27CSw&s" class="book-img" alt="Nhà Giả Kim">
+                        <h3 class="book-title">Nhà Giả Kim</h3>
+                        <p class="book-desc">Paulo Coelho — Hành trình theo đuổi vận mệnh.</p>
+                        <a href="book-detail.html" class="btn-custom">Xem chi tiết</a>
+                    </article>
+                </div>
+
+                <div class="book-col">
+                    <article class="book-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUHKeWnaW8PEIw2aW13Z9YZ6e8sODMsraQZW0gkxnuRw&s" class="book-img" alt="Hoàng Tử Bé">
+                        <h3 class="book-title">Hoàng Tử Bé</h3>
+                        <p class="book-desc">Antoine de Saint-Exupéry — Câu chuyện dành cho mọi lứa tuổi.</p>
+                        <a href="book-detail.html" class="btn-custom">Xem chi tiết</a>
+                    </article>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-
-     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>
