@@ -31,7 +31,76 @@
         </div>
       </div>
     </nav>
+    <main class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-5 col-lg-4">
+            <div class="card p-4 rounded-4 shadow-sm border-light-subtle bg-white">
+              <h2 class="h4 text-center fw-bold mb-1">Đăng ký tài khoản</h2>
+              <p class="text-center text-secondary small mb-4">Tạo tài khoản để quản lý tủ sách cá nhân</p>
+
+              <!-- Hộp báo lỗi -->
+              <div id="error-box" class="alert alert-danger py-2 small d-none"></div>
+
+              <form id="register-form">
+                <div class="mb-3">
+                  <label for="fullname" class="form-label fw-medium">Họ và tên</label>
+                  <input type="text" id="fullname" class="form-control" placeholder="Nguyễn Văn A" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label fw-medium">Email</label>
+                  <input type="email" id="email" class="form-control" placeholder="nhapemail@gmail.com" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label fw-medium">Mật khẩu</label>
+                  <input type="password" id="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required />
+                </div>
+
+                <div class="mb-4">
+                  <label for="confirm-password" class="form-label fw-medium">Nhập lại mật khẩu</label>
+                  <input type="password" id="confirm-password" class="form-control" placeholder="Nhập lại mật khẩu" required />
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                  Đăng ký
+                </button>
+              </form>
+
+              <p class="text-center small mt-4 mb-0">
+                Đã có tài khoản?
+                <a href="login.html" class="text-success fw-semibold text-decoration-none">Đăng nhập</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+    <script>
+      document.getElementById("register-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const errorBox = document.getElementById("error-box");
+
+        if (password.length < 6) {
+          errorBox.textContent = "Mật khẩu phải từ 6 ký tự trở lên!";
+          errorBox.classList.remove("d-none");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          errorBox.textContent = "Mật khẩu nhập lại không khớp!";
+          errorBox.classList.remove("d-none");
+          return;
+        }
+
+        alert("Đăng ký thành công! Mời bạn đăng nhập.");
+        window.location.href = "login.html";
+      });
+    </script>
+    </body>
 </html>
