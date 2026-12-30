@@ -1,4 +1,4 @@
-window.ReadTrackBooks = {
+window.ReadingBooks = {
   STORAGE_KEY: "bookshelf",
 
   normalizeStatus(status) {

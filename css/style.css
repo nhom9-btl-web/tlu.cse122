@@ -208,3 +208,378 @@ body {
   padding: 10px;
   margin-top: auto;
 }
+
+.btn-detail:hover {
+    background-color: #6B8F71;
+    color: #FFFFFF;
+}
+
+.book-list {
+    display: flex;
+    gap: 24px;
+}
+
+/* Header đồng bộ với trang chủ */
+.navbar {
+  min-height: 72px;
+  border-bottom: 1px solid rgba(25, 135, 84, 0.08);
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.navbar-brand {
+  padding: 4px 0;
+  margin-right: 20px;
+}
+
+.navbar-brand img {
+  display: block;
+  width: min(300px, 56vw);
+  height: 60px;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 10px;
+}
+
+.navbar .nav-link {
+  color: #666666;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #198754;
+  background: #edf5f0;
+  font-weight: 700;
+}
+
+/* Trang tìm sách */
+.page-header {
+  padding: 38px 0 24px;
+}
+
+.search-panel {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #e8ebe8;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(48, 77, 57, 0.08);
+}
+
+.search-panel .input-group {
+  gap: 10px;
+}
+
+.search-panel .form-control {
+  min-height: 46px;
+  border-radius: 10px !important;
+  border: 1px solid #dce3de;
+  padding: 10px 14px;
+}
+
+.search-panel .btn {
+  min-width: 118px;
+  border-radius: 10px;
+}
+
+/* Thẻ sách dùng chung cho tìm kiếm, tủ sách và trang nổi bật */
+.book-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e3e7e3;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(45, 70, 52, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  border-color: #cbd8cf;
+  box-shadow: 0 16px 34px rgba(45, 70, 52, 0.14);
+}
+
+.book-cover-wrap {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #eef2ed;
+  border-radius: 18px 18px 0 0;
+}
+
+.book-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.book-card:hover .book-cover-wrap img {
+  transform: scale(1.025);
+}
+
+.book-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+  color: #527A5A;
+  font-weight: 700;
+  background: linear-gradient(145deg, #edf3ed, #dfe8df);
+}
+
+.book-card .card-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 18px;
+  border-radius: 0 0 18px 18px;
+}
+
+.book-card .card-title {
+  min-height: 48px;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #29382f;
+}
+
+.book-card .card-text {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+}
+
+.book-card .btn {
+  margin-top: auto;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Chi tiết sách */
+.detail-card,
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid #e3e7e3;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(45, 70, 52, 0.08);
+}
+
+.detail-card {
+  padding: 28px;
+}
+
+.detail-cover {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(45, 70, 52, 0.16);
+}
+
+.detail-meta {
+  color: #667068;
+  font-size: 15px;
+}
+
+.detail-card .form-control,
+.detail-card .form-select,
+.shelf-card .form-select {
+  border-radius: 10px;
+  border-color: #dce3de;
+}
+
+.progress {
+  height: 9px;
+  border-radius: 999px;
+  background: #edf1ed;
+  overflow: hidden;
+}
+
+.progress-bar {
+  border-radius: 999px;
+  background: #527A5A;
+}
+
+.status-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #3e704c;
+  background: #edf5f0;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.toast-message {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1080;
+  padding: 13px 18px;
+  border-radius: 12px;
+  color: #FFFFFF;
+  background: #527A5A;
+  box-shadow: 0 12px 30px rgba(45, 70, 52, 0.22);
+  font-weight: 600;
+}
+
+/* Tủ sách */
+.stat-card {
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 6px 0 0;
+  color: #527A5A;
+  font-weight: 800;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-tabs .btn {
+  border: 1px solid #dfe5e0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #5d685f;
+}
+
+.filter-tabs .btn.active,
+.filter-tabs .btn:hover {
+  border-color: #527A5A;
+  background: #527A5A;
+  color: #FFFFFF;
+}
+
+.shelf-card .card-body {
+  min-height: 330px;
+}
+
+.empty-state {
+  width: 100%;
+  padding: 48px 20px;
+  text-align: center;
+  border: 1px dashed #cfd8d1;
+  border-radius: 18px;
+  background: #FFFFFF;
+  color: #667068;
+}
+
+.empty-state h4 {
+  color: #29382f;
+  font-weight: 800;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-brand img {
+    width: 220px;
+    height: 52px;
+  }
+
+  .navbar-collapse {
+    padding: 12px 0 18px;
+  }
+
+  .navbar .nav-link {
+    margin: 2px 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-brand img {
+    width: 190px;
+  }
+
+  .detail-card {
+    padding: 18px;
+  }
+
+  .book-cover-wrap {
+    height: 280px;
+  }
+}
+
+.site-footer {
+  margin-top: auto;
+  color: #f5f7f5;
+  background: linear-gradient(135deg, #17281d 0%, #26382d 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-container {
+  min-height: 150px;
+  padding: 24px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-brand a {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #43c77a;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -2px;
+}
+
+.footer-brand p {
+  margin: 0;
+  color: #d8ddda;
+  font-size: 15px;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: #d8ddda;
+  font-size: 13px;
+}
+
+.footer-bottom strong {
+  color: #43c77a;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .footer-container {
+    min-height: 150px;
+    padding: 22px 20px 18px;
+  }
+
+  .footer-brand a {
+    font-size: 28px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
