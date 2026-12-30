@@ -32,6 +32,35 @@
       </div>
     </nav>
 
+    <main class="container my-4" style="max-width: 600px">
+      <h2 class="mb-3">Thống kê đọc sách</h2>
+      <ul class="list-group">
+        <li class="list-group-item">Tổng số sách: <b id="total">0</b></li>
+        <li class="list-group-item">Chưa đọc: <b id="want">0</b></li>
+        <li class="list-group-item">Đang đọc: <b id="reading">0</b></li>
+        <li class="list-group-item">Đã đọc: <b id="finished">0</b></li>
+      </ul>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Lấy danh sách sách đã lưu
+      const books = JSON.parse(localStorage.getItem("books")) || [];
+
+      // Đếm số sách theo trạng thái
+      function countBooks(status) {
+        return books.filter(function (book) {
+          return book.status === status;
+        }).length;
+      }
+
+      // Hiện kết quả lên trang
+      document.getElementById("total").textContent = books.length;
+      document.getElementById("want").textContent = countBooks("want-to-read");
+      document.getElementById("reading").textContent = countBooks("reading");
+      document.getElementById("finished").textContent = countBooks("finished");
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
