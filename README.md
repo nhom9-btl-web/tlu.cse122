@@ -1,6 +1,6 @@
-# ReadTrack - Nhật ký đọc sách và theo dõi tiến độ
+# Nhật ký đọc sách và theo dõi tiến độ
 
-ReadTrack là website giúp người dùng tìm kiếm, quản lý và theo dõi quá trình đọc sách. Dự án được xây dựng theo yêu cầu của bài tập lớn môn Phát triển ứng dụng web cơ bản.
+Nhật ký đọc sách và theo dõi tiến độ là website giúp người dùng tìm kiếm, quản lý và theo dõi quá trình đọc sách. Dự án được xây dựng theo yêu cầu của bài tập lớn môn Phát triển ứng dụng web cơ bản.
 
 ## Thông tin nhóm
 
