@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function validCreateBook() {
+      let book = request.resource.data;
+
+      return book.keys().hasAll([
+        'bookId',
+        'title',
+        'author',
+        'totalPages',
+        'currentPage',
+        'status'
+      ])
+      && book.bookId is string
+      && book.title is string
+      && book.author is string
+      && book.totalPages is number
+      && book.totalPages >= 0
+      && book.currentPage is number
+      && book.currentPage >= 0
+      && book.status in [
+        'wantToRead',
+        'want-to-read',
+        'reading',
+        'finished'
+      ];
+    }
+
+    function validUpdateBook() {
+      let book = request.resource.data;
+
+      return (!('title' in book) || book.title is string)
+      && (!('author' in book) || book.author is string)
+      && (!('totalPages' in book) || (book.totalPages is number && book.totalPages >= 0))
+      && (!('currentPage' in book) || (book.currentPage is number && book.currentPage >= 0))
+      && (!('status' in book) || book.status in [
+        'wantToRead',
+        'want-to-read',
+        'reading',
+        'finished'
+      ])
+      && (!('rating' in book) || (book.rating is number && book.rating >= 0 && book.rating <= 5))
+      && (!('review' in book) || book.review is string);
+    }
+
+    // Hồ sơ người dùng: chỉ chủ tài khoản mới được truy cập.
+    match /users/{userId} {
+      allow read, create, update, delete: if isOwner(userId);
+    }
+
+    // Tủ sách cá nhân: users/{uid}/books/{bookId}.
+    match /users/{userId}/books/{bookId} {
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && validCreateBook();
+      allow update: if isOwner(userId) && validUpdateBook();
+    }
+
+    // Không cho truy cập các collection khác ngoài cấu trúc trên.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

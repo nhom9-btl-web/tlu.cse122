@@ -76,7 +76,7 @@ Website hỗ trợ người đọc:
 - Hiển thị ảnh bìa, tên sách, tác giả, năm xuất bản và số trang.
 - Thêm sách vào tủ cá nhân.
 - Lọc sách theo ba trạng thái:
-  - `wantToRead`: Muốn đọc
+  - `want-to-read`: Muốn đọc
   - `reading`: Đang đọc
   - `finished`: Đã đọc
 - Cập nhật số trang hiện tại.
@@ -133,6 +133,40 @@ Sau đó truy cập:
 ```text
 http://localhost:5500
 ```
+
+## Kích hoạt Firestore Security Rules
+
+1. Mở [Firebase Console](https://console.firebase.google.com/) và tạo hoặc chọn một project Firebase.
+2. Trong Firebase Console, mở **Build > Authentication**, chọn **Get started** và bật phương thức đăng nhập phù hợp (ví dụ **Email/Password**).
+3. Mở **Build > Firestore Database**, chọn **Create database** và tạo database.
+4. Cài Firebase CLI nếu máy chưa có:
+
+```bash
+npm install -g firebase-tools
+```
+
+5. Mở terminal tại thư mục dự án `tlu.cse122`, đăng nhập và liên kết project:
+
+```bash
+firebase login
+firebase use --add
+```
+
+Chọn project Firebase đã tạo ở bước 1 và đặt một alias (ví dụ `default`).
+
+6. Kiểm tra và triển khai chỉ Security Rules:
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+Sau khi triển khai, dữ liệu tủ sách cần lưu theo cấu trúc:
+
+```text
+users/{uid}/books/{bookId}
+```
+
+Chỉ người dùng đã đăng nhập mới được đọc hoặc ghi dữ liệu dưới `users/{uid}` của chính họ. Các collection không được khai báo trong `firestore.rules` sẽ bị từ chối truy cập.
 
 ## Luồng sử dụng
 
