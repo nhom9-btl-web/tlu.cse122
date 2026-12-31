@@ -112,7 +112,6 @@ tlu.cse122/
 ├── firestore.rules
 └── README.md
 ```
-
 ## Cách chạy dự án
 
 1. Mở thư mục `tlu.cse122` bằng Visual Studio Code.
