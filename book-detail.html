@@ -98,13 +98,10 @@
 
     <footer class="site-footer">
       <div class="container-fluid footer-container">
-        <div class="footer-brand">
-          <a href="index.html">Nhật ký đọc sách.</a>
-          <p>Mỗi trang sách là một hành trình.</p>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 Nhật ký đọc sách. All rights reserved.</span>
-          <span>Developed by <strong>Nhóm 9</strong> | CSE122</span>
+        <span>© 2026 Reading Journal</span>
+        <div class="footer-right">
+          <span>Mỗi trang sách là một hành trình.</span>
+          <span>Developed by <strong>Group 9</strong> | CSE122</span>
         </div>
       </div>
     </footer>
@@ -204,7 +201,10 @@
       statusSelect.addEventListener("change", () => {
         if (statusSelect.value === "finished") {
           currentPage.value = book.totalPages || 0;
+        } else if (statusSelect.value === "wantToRead") {
+          currentPage.value = 0;
         }
+        statusBadge.textContent = statusText(statusSelect.value);
         updateProgress();
       });
 
@@ -225,6 +225,7 @@
         const total = Number(book.totalPages || 0);
         if (total) page = Math.min(page, total);
         if (status === "finished" && total) page = total;
+        if (status === "wantToRead") page = 0;
 
         ReadingBooks.upsert({
           ...book,

@@ -46,13 +46,10 @@
 
     <footer class="site-footer">
       <div class="container-fluid footer-container">
-        <div class="footer-brand">
-          <a href="index.html">Nhật ký đọc sách.</a>
-          <p>Mỗi trang sách là một hành trình.</p>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 Nhật ký đọc sách. All rights reserved.</span>
-          <span>Developed by <strong>Nhóm 9</strong> | CSE122</span>
+        <span>© 2026 Reading Journal</span>
+        <div class="footer-right">
+          <span>Mỗi trang sách là một hành trình.</span>
+          <span>Developed by <strong>Group 9</strong> | CSE122</span>
         </div>
       </div>
     </footer>
@@ -70,7 +67,7 @@
         const keyword = searchInput.value.trim();
         if (!keyword) {
           searchInput.focus();
-          results.innerHTML = "<div class='empty-state'><h4>Vui lòng nhập từ khóa</h4><p>Nhập tên sách hoặc tác giả để bắt đầu tìm kiếm.</p></div>";
+          showInitialMessage();
           return;
         }
 
@@ -81,7 +78,7 @@
         try {
           const books = await searchBooks(keyword);
           if (!books.length) {
-            results.innerHTML = "<div class='empty-state'><h4>Không tìm thấy kết quả</h4><p>Hãy thử một tên hoặc từ khóa khác.</p></div>";
+            results.innerHTML = "<div class='empty-state'><h4>Không tìm thấy sách</h4><p>Hãy thử tên sách hoặc tác giả khác.</p></div>";
           } else {
             displayBooks(books);
           }
@@ -94,10 +91,25 @@
         }
       });
 
+      function showInitialMessage() {
+        results.innerHTML = `
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M12 2v15"></path>
+            </svg>
+            <p>Kết quả tìm kiếm sẽ xuất hiện tại đây.</p>
+          </div>
+        `;
+      }
+
       const savedKeyword = new URLSearchParams(window.location.search).get("q");
       if (savedKeyword) {
         searchInput.value = savedKeyword;
         searchForm.requestSubmit();
+      } else {
+        showInitialMessage();
       }
     </script>
   </body>

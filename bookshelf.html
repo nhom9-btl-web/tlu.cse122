@@ -57,13 +57,10 @@
 
     <footer class="site-footer">
       <div class="container-fluid footer-container">
-        <div class="footer-brand">
-          <a href="index.html">Nhật ký đọc sách.</a>
-          <p>Mỗi trang sách là một hành trình.</p>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 Nhật ký đọc sách. All rights reserved.</span>
-          <span>Developed by <strong>Nhóm 9</strong> | CSE122</span>
+        <span>© 2026 Reading Journal</span>
+        <div class="footer-right">
+          <span>Mỗi trang sách là một hành trình.</span>
+          <span>Developed by <strong>Group 9</strong> | CSE122</span>
         </div>
       </div>
     </footer>
@@ -97,7 +94,10 @@
 
         list.innerHTML = "";
         if (!filtered.length) {
-          list.innerHTML = "<div class='empty-state'><h4>Tủ sách trống</h4><p>Hãy tìm một cuốn sách và thêm vào tủ của bạn.</p><a class='btn btn-success mt-2' href='search-books.html'>Tìm sách ngay</a></div>";
+          const message = activeFilter === "all"
+            ? "<h4>Tủ sách trống</h4><p>Hãy tìm một cuốn sách và thêm vào tủ của bạn.</p><a class='btn btn-success mt-2' href='search-books.html'>Tìm sách ngay</a>"
+            : "<h4>Không có sách trong mục này</h4><p>Hãy chuyển trạng thái đọc hoặc chọn mục khác.</p>";
+          list.innerHTML = "<div class='empty-state'>" + message + "</div>";
           return;
         }
 
@@ -155,6 +155,8 @@
             const updated = { ...book, status: statusSelect.value };
             if (statusSelect.value === "finished" && updated.totalPages) {
               updated.currentPage = updated.totalPages;
+            } else if (statusSelect.value === "wantToRead") {
+              updated.currentPage = 0;
             }
             ReadingBooks.upsert(updated);
             render();
